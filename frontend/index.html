@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titans Media Integrator</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- hls.js plays Bluesky videos (HLS .m3u8 streams) in Chrome/Edge/Firefox -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Titans Media Integrator</h1>
+    <span class="sub">Bluesky + Mastodon in one feed · NETW903</span>
+    <span id="mock-badge" class="mock" hidden>MOCK MODE: fake data</span>
+  </header>
+
+  <main>
+    <aside>
+      <!-- 1. Log in to each platform -->
+      <section class="panel">
+        <h2>Accounts</h2>
+
+        <div class="account bluesky">
+          <div class="acc-head"><span class="badge bluesky">Bluesky</span><span id="bsky-who"></span></div>
+          <form id="bsky-form">
+            <input id="bsky-handle" placeholder="handle, e.g. you.bsky.social" autocomplete="username">
+            <input id="bsky-pass" type="password" placeholder="app password (not your main password)" autocomplete="off">
+            <button type="submit">Log in</button>
+          </form>
+          <button class="link" id="bsky-logout" hidden>Log out</button>
+        </div>
+
+        <div class="account mastodon">
+          <div class="acc-head"><span class="badge mastodon">Mastodon</span><span id="masto-who"></span></div>
+          <form id="masto-form">
+            <input id="masto-instance" placeholder="server, e.g. mastodon.social">
+            <button type="submit">Log in with Mastodon</button>
+          </form>
+          <button class="link" id="masto-logout" hidden>Log out</button>
+        </div>
+      </section>
+
+      <!-- 2. Filters -->
+      <section class="panel">
+        <h2>Filters</h2>
+        <label><input type="checkbox" class="pf" value="bluesky" checked> Bluesky</label>
+        <label><input type="checkbox" class="pf" value="mastodon" checked> Mastodon</label>
+        <label>Author
+          <select id="f-author"><option value="">All authors</option></select>
+        </label>
+        <label>From <input type="date" id="f-from"></label>
+        <label>To <input type="date" id="f-to"></label>
+        <button class="link" id="f-clear">Clear filters</button>
+      </section>
+
+      <section class="panel small" id="stats"></section>
+    </aside>
+
+    <section class="feed-col">
+      <div class="toolbar">
+        <button id="refresh" class="primary">⟳ Refresh feed</button>
+        <span class="hint">Shows the <b>latest</b> posts from accounts you follow, newest first.</span>
+      </div>
+      <div id="messages"></div>
+      <div id="feed"></div>
+    </section>
+  </main>
+
+  <template id="post-tpl">
+    <article class="post">
+      <div class="post-head">
+        <img class="avatar" alt="">
+        <div class="who"><b class="name"></b><span class="handle"></span></div>
+        <span class="badge"></span>
+      </div>
+      <p class="text"></p>
+      <div class="media"></div>
+      <div class="post-foot">
+        <time></time>
+        <span class="counts"></span>
+        <a class="open" target="_blank" rel="noopener">Open original ↗</a>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

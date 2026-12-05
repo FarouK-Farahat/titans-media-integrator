@@ -1,0 +1,72 @@
+[hidden] { display: none !important; }
+:root {
+  --bsky: #1185fe;      /* Bluesky blue */
+  --masto: #6364ff;     /* Mastodon purple */
+  --bg: #f4f5f8;
+  --card: #fff;
+  --text: #1c1e24;
+  --muted: #6b7080;
+  --line: #e3e5ec;
+  --err: #c62828;
+  --ok: #2e7d32;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+
+header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding: 14px 24px; background: #15171c; color: #fff; }
+header h1 { margin: 0; font-size: 20px; }
+header .sub { color: #aab; font-size: 13px; }
+.mock { background: #ffb300; color: #000; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+
+main { display: grid; grid-template-columns: 300px 1fr; gap: 20px; max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+@media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+.panel h2 { margin: 0 0 10px; font-size: 15px; }
+.panel.small { font-size: 13px; color: var(--muted); }
+.panel label { display: block; margin: 6px 0; font-size: 14px; }
+.panel select, .panel input[type=date] { width: 100%; margin-top: 3px; }
+
+.account { border-left: 4px solid; padding: 6px 0 6px 10px; margin-bottom: 12px; }
+.account.bluesky { border-color: var(--bsky); }
+.account.mastodon { border-color: var(--masto); }
+.acc-head { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 13px; }
+.account form { display: flex; flex-direction: column; gap: 6px; }
+
+input, select, button { font: inherit; }
+input, select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+button { cursor: pointer; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+button.primary { background: #15171c; color: #fff; border-color: #15171c; }
+button:disabled { opacity: .6; cursor: wait; }
+button.link { border: 0; background: none; color: var(--muted); padding: 2px 0; text-decoration: underline; }
+
+.badge { font-size: 11px; font-weight: 700; color: #fff; padding: 2px 8px; border-radius: 99px; }
+.badge.bluesky { background: var(--bsky); }
+.badge.mastodon { background: var(--masto); }
+
+.toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.hint { color: var(--muted); font-size: 13px; }
+
+.msg { padding: 9px 12px; border-radius: 8px; margin-bottom: 8px; font-size: 14px; }
+.msg.error { background: #fdecea; color: var(--err); }
+.msg.ok { background: #e8f5e9; color: var(--ok); }
+.msg.info { background: #eef1f8; color: var(--muted); }
+
+.post { background: var(--card); border: 1px solid var(--line); border-left: 5px solid; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+.post.bluesky { border-left-color: var(--bsky); }
+.post.mastodon { border-left-color: var(--masto); }
+.post-head { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--line); object-fit: cover; }
+.who { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.who .handle { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+.text { white-space: pre-wrap; word-wrap: break-word; margin: 10px 0; }
+
+.media { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; }
+.media img, .media video { width: 100%; max-height: 420px; object-fit: cover; border-radius: 8px; background: #000; }
+.media .broken { display: flex; align-items: center; justify-content: center; min-height: 80px; border-radius: 8px; background: var(--line); color: var(--muted); font-size: 13px; }
+.media a.linkcard { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 8px; color: inherit; text-decoration: none; }
+.media a.linkcard img { width: 90px; height: 60px; }
+
+.post-foot { display: flex; gap: 14px; align-items: center; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.post-foot .open { margin-left: auto; color: var(--muted); }
+.empty { text-align: center; color: var(--muted); padding: 40px; }
